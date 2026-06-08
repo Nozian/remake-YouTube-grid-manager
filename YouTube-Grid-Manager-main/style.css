@@ -1,0 +1,414 @@
+/* ============================
+   CSS変数定義
+   ============================ */
+:root {
+  --main-bg-color: #f5f5f7;
+  --controls-bg-color: #ffffff;
+  --item-bg-color: #ffffff;
+  --text-color: #1d1d1f;
+  --border-color: #d2d2d7;
+  --primary-accent-color: #0071e3;
+  --primary-accent-hover-color: #0077ed;
+  --secondary-btn-bg: #e8e8ed;
+  --secondary-btn-color: #1d1d1f;
+  --chip-bg: #e8e8ed;
+  --chip-active-bg: #0071e3;
+  --chip-active-color: #ffffff;
+  --watched-overlay: rgba(0, 113, 227, 0.12);
+  --watched-check-color: #0071e3;
+}
+
+/* ============================
+   YouTubeネイティブUI非表示
+   ============================ */
+.youtube-grid-manager-hidden-list {
+  opacity: 1 !important; pointer-events: none;
+  height: auto !important; overflow: visible !important;
+  padding: 0; margin: 0; border: none; background: transparent;
+}
+.youtube-grid-manager-hidden-list ytd-playlist-video-renderer { display: none !important; }
+.youtube-grid-manager-hidden-list ytd-continuation-item-renderer {
+  opacity: 0; height: 100px; display: block !important;
+}
+
+/* ============================
+   全体コンテナ
+   ============================ */
+#youtube-grid-manager-container {
+  width: 100%; padding: 10px 0;
+  box-sizing: border-box;
+  background-color: var(--main-bg-color);
+  color: var(--text-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+}
+
+/* ============================
+   操作パネル
+   ============================ */
+#controls-container {
+  margin: 0 20px 20px 20px;
+  padding: 12px 16px;
+  background-color: var(--controls-bg-color);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.main-controls {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+#grid-settings-wrapper {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+
+/* ============================
+   ボタン
+   ============================ */
+.control-button {
+  padding: 7px 16px;
+  background-color: var(--primary-accent-color);
+  color: white; border: none; border-radius: 980px;
+  cursor: pointer; font-size: 13px; font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+.control-button:hover { background-color: var(--primary-accent-hover-color); }
+
+.control-button-secondary {
+  background-color: var(--secondary-btn-bg);
+  color: var(--secondary-btn-color);
+}
+.control-button-secondary:hover {
+  background-color: var(--border-color);
+  color: var(--text-color);
+}
+
+/* チップ（未視聴フィルター） */
+.toggle-chip {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 980px;
+  font-size: 13px; font-weight: 500;
+  background-color: var(--chip-bg);
+  color: var(--secondary-btn-color);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+  user-select: none;
+  white-space: nowrap;
+}
+.toggle-chip.active {
+  background-color: var(--chip-active-bg);
+  color: var(--chip-active-color);
+}
+
+/* ============================
+   検索窓
+   ============================ */
+.search-input {
+  padding: 7px 14px;
+  border-radius: 980px;
+  border: 1px solid var(--border-color);
+  background-color: var(--main-bg-color);
+  color: var(--text-color);
+  font-size: 13px; width: 220px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-accent-color);
+  box-shadow: 0 0 0 3px rgba(0,113,227,0.15);
+}
+
+/* ============================
+   列数スライダー
+   ============================ */
+.slider-group { display: flex; align-items: center; gap: 8px; }
+.slider-group label { font-size: 13px; font-weight: 500; white-space: nowrap; }
+#columns-slider { cursor: pointer; }
+#columns-value { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+
+/* ============================
+   色設定パネル
+   ============================ */
+#color-settings-panel {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  padding-top: 14px; margin-top: 14px;
+  border-top: 1px solid var(--border-color);
+  align-items: center;
+}
+#color-settings-panel.hidden { display: none; }
+.color-picker-group { display: flex; align-items: center; gap: 6px; }
+.color-picker-group label { font-size: 12px; color: #6e6e73; }
+input[type="color"] {
+  width: 28px; height: 28px; border: none; border-radius: 6px;
+  background: none; cursor: pointer; padding: 0;
+}
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: 1px solid var(--border-color); border-radius: 6px; }
+
+/* ============================
+   グリッド
+   ============================ */
+#grid-container { display: grid; gap: 12px; padding: 0 20px 60px; }
+
+.grid-item {
+  position: relative;
+  background-color: var(--item-bg-color);
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.grid-item:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+.grid-item a { text-decoration: none; color: inherit; display: block; }
+
+/* 視聴済み */
+.grid-item.watched {
+  border-color: var(--primary-accent-color);
+}
+.grid-item.watched::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--watched-overlay);
+  pointer-events: none; z-index: 1;
+  border-radius: 12px;
+}
+
+/* ============================
+   サムネイル
+   ============================ */
+.grid-thumbnail {
+  width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  display: block; background-color: #e5e5ea;
+}
+
+/* ============================
+   番号バッジ
+   ============================ */
+.video-number {
+  position: absolute; top: 5px; left: 5px;
+  background-color: rgba(0,0,0,0.75);
+  color: #fff; padding: 2px 6px; font-size: 11px; font-weight: 600;
+  border-radius: 5px; z-index: 3;
+  backdrop-filter: blur(4px);
+}
+
+/* ============================
+   再生時間バッジ
+   ============================ */
+.video-duration {
+  position: absolute; bottom: 36px; right: 5px;
+  background-color: rgba(0,0,0,0.75);
+  color: #fff; padding: 2px 6px; font-size: 11px; font-weight: 600;
+  border-radius: 5px; z-index: 3;
+  backdrop-filter: blur(4px);
+  transition: bottom 0.2s;
+}
+
+/* ============================
+   視聴済みボタン
+   ============================ */
+.watched-btn {
+  position: absolute; top: 5px; right: 5px;
+  width: 26px; height: 26px;
+  background-color: rgba(255,255,255,0.9);
+  border: none; border-radius: 50%;
+  cursor: pointer; z-index: 4;
+  display: flex; align-items: center; justify-content: center;
+  padding: 4px;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.15s, transform 0.15s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.watched-btn:hover { transform: scale(1.15); background-color: rgba(255,255,255,1); }
+.watched-btn svg { width: 14px; height: 14px; stroke: #6e6e73; }
+.grid-item.watched .watched-btn svg { stroke: var(--primary-accent-color); }
+
+/* ============================
+   ホバーツールチップ
+   ============================ */
+.video-info-tooltip {
+  position: absolute; top: 0; left: 0; width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: rgba(0,0,0,0.82);
+  padding: 10px; box-sizing: border-box;
+  opacity: 0; transition: opacity 0.18s; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: center;
+  backdrop-filter: blur(2px);
+  z-index: 2;
+}
+.grid-item:hover .video-info-tooltip { opacity: 1; }
+.tooltip-title {
+  font-size: 13px; font-weight: 600; margin: 0 0 4px 0; line-height: 1.35; color: #fff;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tooltip-channel { font-size: 11px; color: #adadb8; margin: 0; }
+.tooltip-duration { font-size: 11px; color: #adadb8; margin: 4px 0 0 0; }
+
+/* ============================
+   タグ入力
+   ============================ */
+.tag-input {
+  width: calc(100% - 16px); margin: 6px 8px; padding: 5px 10px;
+  background-color: var(--main-bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  border-radius: 980px; font-size: 11px; box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+.tag-input:focus {
+  outline: none; border-color: var(--primary-accent-color);
+}
+
+/* ============================
+   プログレスバー（下部固定）
+   ============================ */
+#ygm-progress-container {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  z-index: 9999;
+  background-color: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  padding: 5px 16px 7px;
+  display: flex; align-items: center; gap: 12px;
+  border-top: 1px solid #d2d2d7;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+}
+#ygm-progress-track {
+  flex: 1; height: 3px;
+  background-color: #e5e5ea; border-radius: 2px; overflow: hidden;
+}
+#ygm-progress-bar-fill {
+  height: 100%; background: #0071e3;
+  border-radius: 2px; transition: width 0.35s ease; width: 0%;
+}
+#ygm-total-duration {
+  font-size: 11px; color: #6e6e73;
+  white-space: nowrap; letter-spacing: -0.01em;
+}
+#ygm-progress-label {
+  font-size: 11px; color: #6e6e73;
+  white-space: nowrap; min-width: 160px; text-align: right;
+  letter-spacing: -0.01em;
+}
+
+/* ============================
+   フローティングボタン群
+   ============================ */
+#ygm-floating-controls {
+  position: fixed; bottom: 44px; right: 20px;
+  z-index: 10000;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+
+.ygm-fab {
+  width: 40px; height: 40px;
+  background-color: rgba(255,255,255,0.92);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  padding: 9px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  transition: background-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.ygm-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+.ygm-fab svg { width: 18px; height: 18px; stroke: #1d1d1f; }
+
+.ygm-fab-primary {
+  width: 44px; height: 44px;
+  background-color: #0071e3;
+  border-color: transparent;
+  padding: 10px;
+}
+.ygm-fab-primary:hover { background-color: #0077ed; }
+.ygm-fab-primary svg { stroke: #fff; width: 20px; height: 20px; }
+
+.ygm-fab.active {
+  background-color: #0071e3;
+  border-color: transparent;
+}
+.ygm-fab.active svg { stroke: #fff; }
+
+/* ダークモードボタンのアイコン */
+#ygm-darkmode-toggle svg { stroke: #1d1d1f; }
+
+/* ============================
+   設定パネル（統合）
+   ============================ */
+#settings-panel {
+  padding-top: 14px; margin-top: 14px;
+  border-top: 1px solid var(--border-color);
+  display: flex; flex-direction: column; gap: 16px;
+}
+#settings-panel.hidden { display: none; }
+
+.settings-section { display: flex; flex-direction: column; gap: 8px; }
+.settings-section-title {
+  font-size: 11px; font-weight: 600; color: #6e6e73;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.color-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+}
+.data-actions-row {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+}
+
+/* ============================
+   再生時間フィルター
+   ============================ */
+.duration-filter-group {
+  display: flex; align-items: center; gap: 6px;
+}
+.duration-input {
+  width: 72px; padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 980px;
+  background-color: var(--main-bg-color);
+  color: var(--text-color);
+  font-size: 12px;
+  -moz-appearance: textfield;
+}
+.duration-input::-webkit-outer-spin-button,
+.duration-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.duration-input:focus { outline: none; border-color: var(--primary-accent-color); }
+.duration-sep { font-size: 12px; color: #6e6e73; }
+
+/* ============================
+   タグプリセットパネル
+   ============================ */
+.preset-tag-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+}
+.preset-tag-header > span { font-size: 12px; color: var(--text-color); }
+.preset-tag-add-row { display: flex; gap: 6px; align-items: center; }
+.preset-tag-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.preset-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px;
+  background-color: var(--chip-bg);
+  color: var(--secondary-btn-color);
+  border-radius: 980px;
+  font-size: 12px; cursor: pointer;
+  transition: background-color 0.15s;
+  user-select: none;
+}
+.preset-chip:hover { background-color: #d2d2d7; }
+.preset-chip-del {
+  background: none; border: none; cursor: pointer;
+  font-size: 13px; line-height: 1; padding: 0;
+  color: #6e6e73;
+  display: flex; align-items: center;
+}
+.preset-chip-del:hover { color: #ff3b30; }
